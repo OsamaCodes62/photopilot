@@ -1,0 +1,54 @@
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native
+.kotlin/
+*.orig.*
+*.jks
+android/keystore.properties
+*.p8
+*.p12
+*.key
+*.mobileprovision
+client_secret_*.json
+credentials/google-play-service-account.json
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+
+# local env files
+.env*.local
+.env.auth.local
+docs/*secret*.local.md
+docs/*secrets*.local.md
+
+# typescript
+*.tsbuildinfo
+
+# generated native folders
+/ios
+/android
+
+# Generation traffic captures pulled off a device (scripts/pull-captures.sh).
+# Debug artifacts, and they contain full-size photos.
+captures/
+
+# Supabase CLI local state (linked project, CLI version)
+supabase/.temp/

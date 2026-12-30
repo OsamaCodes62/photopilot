@@ -1,0 +1,5296 @@
+{
+  "cases": [
+    {
+      "name": "pin sheet",
+      "spec": {
+        "ideas": [
+          {
+            "label": "x",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Turn the person in "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": " into an enamel-pin illustration, surrounded by enamel pins for: "
+              },
+              {
+                "kind": "list",
+                "key": "hobbies",
+                "placeholder": "your hobbies"
+              },
+              {
+                "kind": "optional",
+                "key": "name",
+                "segments": [
+                  {
+                    "kind": "text",
+                    "text": ", a name tag reading "
+                  },
+                  {
+                    "kind": "blank",
+                    "key": "name",
+                    "placeholder": "your name",
+                    "defaultValue": ""
+                  }
+                ]
+              },
+              {
+                "kind": "optional",
+                "key": "trait",
+                "segments": [
+                  {
+                    "kind": "text",
+                    "text": ", a second tag reading "
+                  },
+                  {
+                    "kind": "blank",
+                    "key": "trait",
+                    "placeholder": "a word",
+                    "defaultValue": ""
+                  }
+                ]
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "generatingStep": "x",
+        "copy": {
+          "refTitle": "",
+          "refSub": "",
+          "photoTitle": "",
+          "photoSub": "",
+          "bothSub": "",
+          "refNeed": ""
+        },
+        "inputs": [
+          {
+            "kind": "text",
+            "key": "name",
+            "label": "NAME",
+            "required": false,
+            "maxLength": 12
+          },
+          {
+            "kind": "text",
+            "key": "trait",
+            "label": "ONE WORD",
+            "required": false,
+            "maxLength": 14
+          },
+          {
+            "kind": "list",
+            "key": "hobbies",
+            "label": "HOBBIES",
+            "itemLabel": "hobby",
+            "required": true,
+            "min": 3,
+            "max": 8,
+            "itemMaxLength": 20,
+            "suggestions": [
+              "tennis"
+            ]
+          }
+        ]
+      },
+      "requires": [
+        "list@1",
+        "optional@1"
+      ],
+      "problems": [],
+      "worstCase": 337,
+      "capabilities": [
+        "blank@1",
+        "list@1",
+        "optional@1"
+      ]
+    },
+    {
+      "name": "hashtag caption",
+      "spec": {
+        "ideas": [
+          {
+            "label": "x",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Put "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": " in a polaroid with the caption "
+              },
+              {
+                "kind": "blank",
+                "key": "caption",
+                "placeholder": "your caption",
+                "defaultValue": ""
+              },
+              {
+                "kind": "optional",
+                "key": "tags",
+                "segments": [
+                  {
+                    "kind": "text",
+                    "text": " and the hashtags "
+                  },
+                  {
+                    "kind": "list",
+                    "key": "tags",
+                    "placeholder": "hashtags"
+                  }
+                ]
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "generatingStep": "x",
+        "copy": {
+          "refTitle": "",
+          "refSub": "",
+          "photoTitle": "",
+          "photoSub": "",
+          "bothSub": "",
+          "refNeed": ""
+        },
+        "inputs": [
+          {
+            "kind": "text",
+            "key": "caption",
+            "label": "CAPTION",
+            "required": true,
+            "maxLength": 40
+          },
+          {
+            "kind": "list",
+            "key": "tags",
+            "label": "HASHTAGS",
+            "required": false,
+            "max": 4,
+            "itemMaxLength": 20,
+            "itemTransform": "hashtag",
+            "join": " "
+          }
+        ]
+      },
+      "requires": [
+        "list@1",
+        "optional@1",
+        "hashtag@1"
+      ],
+      "problems": [],
+      "worstCase": 186,
+      "capabilities": [
+        "blank@1",
+        "hashtag@1",
+        "list@1",
+        "optional@1"
+      ]
+    },
+    {
+      "name": "choice",
+      "spec": {
+        "ideas": [
+          {
+            "label": "x",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "In "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": " use a "
+              },
+              {
+                "kind": "blank",
+                "key": "mood",
+                "placeholder": "a mood",
+                "defaultValue": ""
+              }
+            ]
+          }
+        ],
+        "generatingStep": "x",
+        "copy": {
+          "refTitle": "",
+          "refSub": "",
+          "photoTitle": "",
+          "photoSub": "",
+          "bothSub": "",
+          "refNeed": ""
+        },
+        "inputs": [
+          {
+            "kind": "choice",
+            "key": "mood",
+            "label": "MOOD",
+            "required": true,
+            "options": [
+              {
+                "value": "warm",
+                "label": "Warm"
+              },
+              {
+                "value": "cool",
+                "label": "Cool"
+              }
+            ]
+          }
+        ]
+      },
+      "requires": [
+        "choice@1"
+      ],
+      "problems": [],
+      "worstCase": 22,
+      "capabilities": [
+        "blank@1",
+        "choice@1"
+      ]
+    },
+    {
+      "name": "required text with a default",
+      "spec": {
+        "ideas": [
+          {
+            "label": "x",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "x "
+              },
+              {
+                "kind": "blank",
+                "key": "k",
+                "placeholder": "p",
+                "defaultValue": ""
+              }
+            ]
+          }
+        ],
+        "generatingStep": "x",
+        "copy": {
+          "refTitle": "",
+          "refSub": "",
+          "photoTitle": "",
+          "photoSub": "",
+          "bothSub": "",
+          "refNeed": ""
+        },
+        "inputs": [
+          {
+            "kind": "text",
+            "key": "k",
+            "required": true,
+            "default": "x",
+            "maxLength": 500
+          }
+        ]
+      },
+      "requires": [],
+      "problems": [
+        "\"k\": maxLength must be 1..80",
+        "\"k\": a required text input cannot have a default"
+      ],
+      "worstCase": 502,
+      "capabilities": [
+        "blank@1"
+      ]
+    },
+    {
+      "name": "input nobody uses",
+      "spec": {
+        "ideas": [
+          {
+            "label": "x",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "x "
+              },
+              {
+                "kind": "blank",
+                "key": "k",
+                "placeholder": "p",
+                "defaultValue": ""
+              }
+            ]
+          }
+        ],
+        "generatingStep": "x",
+        "copy": {
+          "refTitle": "",
+          "refSub": "",
+          "photoTitle": "",
+          "photoSub": "",
+          "bothSub": "",
+          "refNeed": ""
+        },
+        "inputs": [
+          {
+            "kind": "text",
+            "key": "k",
+            "required": true
+          },
+          {
+            "kind": "text",
+            "key": "ghost",
+            "required": false
+          }
+        ]
+      },
+      "requires": [],
+      "problems": [
+        "input \"ghost\" is not used by any idea's sentence"
+      ],
+      "worstCase": 82,
+      "capabilities": [
+        "blank@1"
+      ]
+    },
+    {
+      "name": "gate with no input",
+      "spec": {
+        "ideas": [
+          {
+            "label": "x",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "x"
+              },
+              {
+                "kind": "optional",
+                "key": "nope",
+                "segments": [
+                  {
+                    "kind": "text",
+                    "text": "y"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "generatingStep": "x",
+        "copy": {
+          "refTitle": "",
+          "refSub": "",
+          "photoTitle": "",
+          "photoSub": "",
+          "bothSub": "",
+          "refNeed": ""
+        },
+        "inputs": []
+      },
+      "requires": [],
+      "problems": [
+        "idea 1: optional fragment is gated on \"nope\", which no input declares",
+        "requires must include \"optional@1\""
+      ],
+      "worstCase": 1,
+      "capabilities": [
+        "blank@1",
+        "optional@1"
+      ]
+    },
+    {
+      "name": "image inside an optional",
+      "spec": {
+        "ideas": [
+          {
+            "label": "x",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "optional",
+                "key": "k",
+                "segments": [
+                  {
+                    "kind": "image",
+                    "role": "photo"
+                  },
+                  {
+                    "kind": "blank",
+                    "key": "k",
+                    "placeholder": "p",
+                    "defaultValue": ""
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "generatingStep": "x",
+        "copy": {
+          "refTitle": "",
+          "refSub": "",
+          "photoTitle": "",
+          "photoSub": "",
+          "bothSub": "",
+          "refNeed": ""
+        },
+        "inputs": [
+          {
+            "kind": "text",
+            "key": "k",
+            "required": false
+          }
+        ]
+      },
+      "requires": [
+        "optional@1"
+      ],
+      "problems": [
+        "idea 1: an optional fragment may hold only text, blanks and lists"
+      ],
+      "worstCase": 88,
+      "capabilities": [
+        "blank@1",
+        "optional@1"
+      ]
+    },
+    {
+      "name": "list with a bad range",
+      "spec": {
+        "ideas": [
+          {
+            "label": "x",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "x "
+              },
+              {
+                "kind": "list",
+                "key": "k",
+                "placeholder": "p"
+              }
+            ]
+          }
+        ],
+        "generatingStep": "x",
+        "copy": {
+          "refTitle": "",
+          "refSub": "",
+          "photoTitle": "",
+          "photoSub": "",
+          "bothSub": "",
+          "refNeed": ""
+        },
+        "inputs": [
+          {
+            "kind": "list",
+            "key": "k",
+            "required": true,
+            "min": 5,
+            "max": 2
+          }
+        ]
+      },
+      "requires": [
+        "list@1"
+      ],
+      "problems": [
+        "\"k\": min must be 1..max"
+      ],
+      "worstCase": 84,
+      "capabilities": [
+        "blank@1",
+        "list@1"
+      ]
+    },
+    {
+      "name": "choice with one option and a stray default",
+      "spec": {
+        "ideas": [
+          {
+            "label": "x",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "x "
+              },
+              {
+                "kind": "blank",
+                "key": "k",
+                "placeholder": "p",
+                "defaultValue": ""
+              }
+            ]
+          }
+        ],
+        "generatingStep": "x",
+        "copy": {
+          "refTitle": "",
+          "refSub": "",
+          "photoTitle": "",
+          "photoSub": "",
+          "bothSub": "",
+          "refNeed": ""
+        },
+        "inputs": [
+          {
+            "kind": "choice",
+            "key": "k",
+            "required": true,
+            "options": [
+              {
+                "value": "a",
+                "label": "A"
+              }
+            ],
+            "default": "z"
+          }
+        ]
+      },
+      "requires": [
+        "choice@1"
+      ],
+      "problems": [
+        "\"k\": a choice needs at least two options",
+        "\"k\": default is not one of the options"
+      ],
+      "worstCase": 3,
+      "capabilities": [
+        "blank@1",
+        "choice@1"
+      ]
+    },
+    {
+      "name": "duplicate input keys",
+      "spec": {
+        "ideas": [
+          {
+            "label": "x",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "x "
+              },
+              {
+                "kind": "blank",
+                "key": "k",
+                "placeholder": "p",
+                "defaultValue": ""
+              }
+            ]
+          }
+        ],
+        "generatingStep": "x",
+        "copy": {
+          "refTitle": "",
+          "refSub": "",
+          "photoTitle": "",
+          "photoSub": "",
+          "bothSub": "",
+          "refNeed": ""
+        },
+        "inputs": [
+          {
+            "kind": "text",
+            "key": "k",
+            "required": false
+          },
+          {
+            "kind": "text",
+            "key": "k",
+            "required": false
+          }
+        ]
+      },
+      "requires": [],
+      "problems": [
+        "duplicate input key \"k\""
+      ],
+      "worstCase": 82,
+      "capabilities": [
+        "blank@1"
+      ]
+    },
+    {
+      "name": "list segment on a text input",
+      "spec": {
+        "ideas": [
+          {
+            "label": "x",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "x "
+              },
+              {
+                "kind": "list",
+                "key": "k",
+                "placeholder": "p"
+              }
+            ]
+          }
+        ],
+        "generatingStep": "x",
+        "copy": {
+          "refTitle": "",
+          "refSub": "",
+          "photoTitle": "",
+          "photoSub": "",
+          "bothSub": "",
+          "refNeed": ""
+        },
+        "inputs": [
+          {
+            "kind": "text",
+            "key": "k",
+            "required": false
+          }
+        ]
+      },
+      "requires": [],
+      "problems": [
+        "idea 1: \"k\" is a list segment but a text input",
+        "requires must include \"list@1\""
+      ],
+      "worstCase": 82,
+      "capabilities": [
+        "blank@1",
+        "list@1"
+      ]
+    },
+    {
+      "name": "too long",
+      "spec": {
+        "ideas": [
+          {
+            "label": "x",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              {
+                "kind": "blank",
+                "key": "k",
+                "placeholder": "p",
+                "defaultValue": ""
+              }
+            ]
+          }
+        ],
+        "generatingStep": "x",
+        "copy": {
+          "refTitle": "",
+          "refSub": "",
+          "photoTitle": "",
+          "photoSub": "",
+          "bothSub": "",
+          "refNeed": ""
+        },
+        "inputs": [
+          {
+            "kind": "text",
+            "key": "k",
+            "required": true,
+            "maxLength": 80
+          }
+        ]
+      },
+      "requires": [
+        "blank@1",
+        "longprompt@1"
+      ],
+      "problems": [
+        "worst-case prompt is 5080 characters; the server limit is 5000 (keep a 50 character margin)"
+      ],
+      "worstCase": 5080,
+      "capabilities": [
+        "blank@1",
+        "longprompt@1"
+      ]
+    },
+    {
+      "name": "long, declared",
+      "spec": {
+        "ideas": [
+          {
+            "label": "x",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              {
+                "kind": "blank",
+                "key": "k",
+                "placeholder": "p",
+                "defaultValue": ""
+              }
+            ]
+          }
+        ],
+        "generatingStep": "x",
+        "copy": {
+          "refTitle": "",
+          "refSub": "",
+          "photoTitle": "",
+          "photoSub": "",
+          "bothSub": "",
+          "refNeed": ""
+        },
+        "inputs": [
+          {
+            "kind": "text",
+            "key": "k",
+            "required": true,
+            "maxLength": 80
+          }
+        ]
+      },
+      "requires": [
+        "blank@1",
+        "longprompt@1"
+      ],
+      "problems": [],
+      "worstCase": 2580,
+      "capabilities": [
+        "blank@1",
+        "longprompt@1"
+      ]
+    },
+    {
+      "name": "long, not declared",
+      "spec": {
+        "ideas": [
+          {
+            "label": "x",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              {
+                "kind": "blank",
+                "key": "k",
+                "placeholder": "p",
+                "defaultValue": ""
+              }
+            ]
+          }
+        ],
+        "generatingStep": "x",
+        "copy": {
+          "refTitle": "",
+          "refSub": "",
+          "photoTitle": "",
+          "photoSub": "",
+          "bothSub": "",
+          "refNeed": ""
+        },
+        "inputs": [
+          {
+            "kind": "text",
+            "key": "k",
+            "required": true,
+            "maxLength": 80
+          }
+        ]
+      },
+      "requires": [
+        "blank@1"
+      ],
+      "problems": [
+        "requires must include \"longprompt@1\""
+      ],
+      "worstCase": 2580,
+      "capabilities": [
+        "blank@1",
+        "longprompt@1"
+      ]
+    },
+    {
+      "name": "couple",
+      "spec": {
+        "ideas": [
+          {
+            "label": "x",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Recreate "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": " and "
+              },
+              {
+                "kind": "image",
+                "role": "partner"
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "generatingStep": "x",
+        "copy": {
+          "refTitle": "",
+          "refSub": "",
+          "photoTitle": "",
+          "photoSub": "",
+          "bothSub": "",
+          "refNeed": ""
+        },
+        "referenceRole": "couple"
+      },
+      "requires": [
+        "partner@1"
+      ],
+      "problems": [],
+      "worstCase": 45,
+      "capabilities": [
+        "blank@1",
+        "partner@1"
+      ]
+    },
+    {
+      "name": "couple with a name field",
+      "spec": {
+        "ideas": [
+          {
+            "label": "x",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Recreate "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": " and "
+              },
+              {
+                "kind": "image",
+                "role": "partner"
+              },
+              {
+                "kind": "optional",
+                "key": "names",
+                "segments": [
+                  {
+                    "kind": "text",
+                    "text": ", captioned "
+                  },
+                  {
+                    "kind": "blank",
+                    "key": "names",
+                    "placeholder": "your names",
+                    "defaultValue": ""
+                  }
+                ]
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "generatingStep": "x",
+        "copy": {
+          "refTitle": "",
+          "refSub": "",
+          "photoTitle": "",
+          "photoSub": "",
+          "bothSub": "",
+          "refNeed": ""
+        },
+        "inputs": [
+          {
+            "kind": "text",
+            "key": "names",
+            "label": "NAMES",
+            "required": false,
+            "maxLength": 40
+          }
+        ],
+        "referenceRole": "couple"
+      },
+      "requires": [
+        "optional@1",
+        "partner@1"
+      ],
+      "problems": [],
+      "worstCase": 97,
+      "capabilities": [
+        "blank@1",
+        "optional@1",
+        "partner@1"
+      ]
+    },
+    {
+      "name": "partner photo without the couple role",
+      "spec": {
+        "ideas": [
+          {
+            "label": "x",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Put "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": " beside "
+              },
+              {
+                "kind": "image",
+                "role": "partner"
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "generatingStep": "x",
+        "copy": {
+          "refTitle": "",
+          "refSub": "",
+          "photoTitle": "",
+          "photoSub": "",
+          "bothSub": "",
+          "refNeed": ""
+        }
+      },
+      "requires": [
+        "partner@1"
+      ],
+      "problems": [
+        "a template with a partner photo must set referenceRole \"couple\""
+      ],
+      "worstCase": 29,
+      "capabilities": [
+        "blank@1",
+        "partner@1"
+      ]
+    },
+    {
+      "name": "couple role without a partner photo",
+      "spec": {
+        "ideas": [
+          {
+            "label": "x",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Make "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": " nicer."
+              }
+            ]
+          }
+        ],
+        "generatingStep": "x",
+        "copy": {
+          "refTitle": "",
+          "refSub": "",
+          "photoTitle": "",
+          "photoSub": "",
+          "bothSub": "",
+          "refNeed": ""
+        },
+        "referenceRole": "couple"
+      },
+      "requires": [],
+      "problems": [
+        "referenceRole \"couple\" needs a partner photo in the sentence"
+      ],
+      "worstCase": 20,
+      "capabilities": [
+        "blank@1"
+      ]
+    },
+    {
+      "name": "couple without declaring the capability",
+      "spec": {
+        "ideas": [
+          {
+            "label": "x",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Put "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": " beside "
+              },
+              {
+                "kind": "image",
+                "role": "partner"
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "generatingStep": "x",
+        "copy": {
+          "refTitle": "",
+          "refSub": "",
+          "photoTitle": "",
+          "photoSub": "",
+          "bothSub": "",
+          "refNeed": ""
+        },
+        "referenceRole": "couple"
+      },
+      "requires": [
+        "blank@1"
+      ],
+      "problems": [
+        "requires must include \"partner@1\""
+      ],
+      "worstCase": 29,
+      "capabilities": [
+        "blank@1",
+        "partner@1"
+      ]
+    },
+    {
+      "name": "missing capability declaration",
+      "spec": {
+        "ideas": [
+          {
+            "label": "x",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "x"
+              },
+              {
+                "kind": "list",
+                "key": "k",
+                "placeholder": "p"
+              }
+            ]
+          }
+        ],
+        "generatingStep": "x",
+        "copy": {
+          "refTitle": "",
+          "refSub": "",
+          "photoTitle": "",
+          "photoSub": "",
+          "bothSub": "",
+          "refNeed": ""
+        },
+        "inputs": [
+          {
+            "kind": "list",
+            "key": "k",
+            "required": false,
+            "max": 3
+          }
+        ]
+      },
+      "requires": [
+        "blank@1"
+      ],
+      "problems": [
+        "requires must include \"list@1\""
+      ],
+      "worstCase": 125,
+      "capabilities": [
+        "blank@1",
+        "list@1"
+      ]
+    },
+    {
+      "name": "seed:character-swap",
+      "spec": {
+        "referenceRole": "scene",
+        "generatingStep": "Swapping in your character",
+        "copy": {
+          "refTitle": "Choose the scene",
+          "refSub": "Replaces the scene you removed. You will be placed into this image in place of its character.",
+          "photoTitle": "Choose your photo",
+          "photoSub": "Replaces Photo 1 you removed. This is the person who goes into the scene.",
+          "bothSub": "You removed both images. Start with your photo, then pick the scene to put yourself in.",
+          "refNeed": "a scene"
+        },
+        "ideas": [
+          {
+            "label": "Character swap",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the character in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", while keeping the original style, composition, and background."
+              }
+            ]
+          },
+          {
+            "label": "Change background",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the character in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", and change the background to "
+              },
+              {
+                "kind": "blank",
+                "key": "bg2",
+                "placeholder": "your preferred background",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "label": "Change outfit",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the character in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", dressed in "
+              },
+              {
+                "kind": "blank",
+                "key": "outfit",
+                "placeholder": "your preferred outfit",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the pose and background."
+              }
+            ]
+          }
+        ]
+      },
+      "problems": [],
+      "worstCase": 174,
+      "capabilities": [
+        "blank@1"
+      ]
+    },
+    {
+      "name": "seed:post-cull",
+      "spec": {
+        "referenceRole": "scene",
+        "generatingStep": "Culling your camera roll",
+        "copy": {
+          "refTitle": "Choose the layout",
+          "refSub": "Replaces the layout you removed. You will be put into this collage in place of its subject.",
+          "photoTitle": "Choose your photo",
+          "photoSub": "Replaces Photo 1 you removed. This is the person who appears in the collage.",
+          "bothSub": "You removed both images. Start with your photo, then pick the collage to put yourself in.",
+          "refNeed": "a layout"
+        },
+        "ideas": [
+          {
+            "label": "Post cull",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the character in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the posted-and-deleted layout, the large hero frame and the grid of near-identical outtakes."
+              }
+            ]
+          },
+          {
+            "label": "Change the captions",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the character in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", and change the two captions to "
+              },
+              {
+                "kind": "blank",
+                "key": "captions",
+                "placeholder": "your two words",
+                "defaultValue": "posted and deleted"
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "label": "Change background",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the character in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", and change the background to "
+              },
+              {
+                "kind": "blank",
+                "key": "bg2",
+                "placeholder": "your preferred background",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "label": "Change outfit",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the character in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", dressed in "
+              },
+              {
+                "kind": "blank",
+                "key": "outfit",
+                "placeholder": "your preferred outfit",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the pose and background."
+              }
+            ]
+          }
+        ]
+      },
+      "problems": [],
+      "worstCase": 174,
+      "capabilities": [
+        "blank@1"
+      ]
+    },
+    {
+      "name": "seed:marked-up",
+      "spec": {
+        "referenceRole": "scene",
+        "generatingStep": "Marking up your photo",
+        "copy": {
+          "refTitle": "Choose the layout",
+          "refSub": "Replaces the layout you removed. You will be put into this image in place of its subject.",
+          "photoTitle": "Choose your photo",
+          "photoSub": "Replaces Photo 1 you removed. This is the person who goes into the layout.",
+          "bothSub": "You removed both images. Start with your photo, then pick the layout to put yourself in.",
+          "refNeed": "a layout"
+        },
+        "examples": {
+          "caption": [
+            "#main character",
+            "#soft launch",
+            "#no thoughts"
+          ]
+        },
+        "ideas": [
+          {
+            "label": "Marked up",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the crop frames, selection handles, colour dots and stickers exactly where they are, and set the caption to "
+              },
+              {
+                "kind": "blank",
+                "key": "caption",
+                "placeholder": "your caption",
+                "defaultValue": "#in my feelings"
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "label": "Change text",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "In "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": ", change the caption to "
+              },
+              {
+                "kind": "blank",
+                "key": "caption",
+                "placeholder": "your caption",
+                "defaultValue": "#in my feelings"
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the font, size, position and layout."
+              }
+            ]
+          },
+          {
+            "label": "Replace visual elements",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", and swap the marks and stickers for "
+              },
+              {
+                "kind": "blank",
+                "key": "marks",
+                "placeholder": "your preferred graphics",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "label": "Change outfit",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", dressed in "
+              },
+              {
+                "kind": "blank",
+                "key": "outfit",
+                "placeholder": "your preferred outfit",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the layout and the marks."
+              }
+            ]
+          }
+        ]
+      },
+      "problems": [],
+      "worstCase": 243,
+      "capabilities": [
+        "blank@1"
+      ]
+    },
+    {
+      "name": "seed:my-space",
+      "spec": {
+        "referenceRole": "scene",
+        "generatingStep": "Building your scrapbook",
+        "copy": {
+          "refTitle": "Choose the scrapbook",
+          "refSub": "Replaces the scrapbook you removed. You will be put into this collage in place of its subject.",
+          "photoTitle": "Choose your photo",
+          "photoSub": "Replaces Photo 1 you removed. This is the person who goes into the scrapbook.",
+          "bothSub": "You removed both images. Start with your photo, then pick the scrapbook to put yourself in.",
+          "refNeed": "a scrapbook"
+        },
+        "ideas": [
+          {
+            "label": "My space",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the paper backdrop, the doodled music note and arrow, the polka-dot cards and the sparkle lettering."
+              }
+            ]
+          },
+          {
+            "label": "Change the wording",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", and change the handwritten wording to "
+              },
+              {
+                "kind": "blank",
+                "key": "wording",
+                "placeholder": "your words",
+                "defaultValue": "welcome to my space"
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "label": "Replace visual elements",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", and swap the doodles and keepsakes for "
+              },
+              {
+                "kind": "blank",
+                "key": "marks",
+                "placeholder": "your preferred graphics",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "label": "Change outfit",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", dressed in "
+              },
+              {
+                "kind": "blank",
+                "key": "outfit",
+                "placeholder": "your preferred outfit",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the scrapbook layout."
+              }
+            ]
+          }
+        ]
+      },
+      "problems": [],
+      "worstCase": 168,
+      "capabilities": [
+        "blank@1"
+      ]
+    },
+    {
+      "name": "seed:hamster-y2k",
+      "spec": {
+        "referenceRole": "scene",
+        "generatingStep": "Turning you into hamsters",
+        "copy": {
+          "refTitle": "Choose the layout",
+          "refSub": "Replaces the layout you removed. Your photo will be rebuilt as this two-pane before/after.",
+          "photoTitle": "Choose your photo",
+          "photoSub": "Replaces Photo 1 you removed. These are the people who get the hamster treatment.",
+          "bothSub": "You removed both images. Start with your photo, then pick the layout to rebuild it in.",
+          "refNeed": "a layout"
+        },
+        "ideas": [
+          {
+            "label": "Hamster Y2K",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the people in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with the people in "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the two-pane layout: the lower pane the photograph as it is, the upper pane the same scene and poses with the subjects as hamsters, and the Y2K stickers around them."
+              }
+            ]
+          },
+          {
+            "label": "Change overall style",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the people in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with the people in "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the two-pane layout but making the upper pane "
+              },
+              {
+                "kind": "blank",
+                "key": "creature",
+                "placeholder": "your preferred style",
+                "defaultValue": "hamsters"
+              },
+              {
+                "kind": "text",
+                "text": " instead."
+              }
+            ]
+          },
+          {
+            "label": "Replace visual elements",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the people in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with the people in "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", and swap the stickers for "
+              },
+              {
+                "kind": "blank",
+                "key": "marks",
+                "placeholder": "your preferred graphics",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "label": "Change background",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the people in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with the people in "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", and change the background of both panes to "
+              },
+              {
+                "kind": "blank",
+                "key": "bg2",
+                "placeholder": "your preferred background",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      "problems": [],
+      "worstCase": 233,
+      "capabilities": [
+        "blank@1"
+      ]
+    },
+    {
+      "name": "seed:rainbow-portrait",
+      "spec": {
+        "referenceRole": "scene",
+        "generatingStep": "Painting your backdrop",
+        "copy": {
+          "refTitle": "Choose the backdrop",
+          "refSub": "Replaces the backdrop you removed. You will be put into this portrait in place of its subject.",
+          "photoTitle": "Choose your photo",
+          "photoSub": "Replaces Photo 1 you removed. This is the person who goes into the portrait.",
+          "bothSub": "You removed both images. Start with your photo, then pick the backdrop to put yourself in.",
+          "refNeed": "a backdrop"
+        },
+        "ideas": [
+          {
+            "label": "Rainbow portrait",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the airbrushed rainbow-and-clouds backdrop, the portraits floating in the clouds and the flower meadow."
+              }
+            ]
+          },
+          {
+            "label": "Change background",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", and change the painted backdrop to "
+              },
+              {
+                "kind": "blank",
+                "key": "bg2",
+                "placeholder": "your preferred backdrop",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "label": "Change overall style",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", rendered as "
+              },
+              {
+                "kind": "blank",
+                "key": "style2",
+                "placeholder": "your preferred style",
+                "defaultValue": "an airbrushed studio portrait"
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "label": "Change outfit",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", dressed in "
+              },
+              {
+                "kind": "blank",
+                "key": "outfit",
+                "placeholder": "your preferred outfit",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the backdrop and the pose."
+              }
+            ]
+          }
+        ]
+      },
+      "problems": [],
+      "worstCase": 173,
+      "capabilities": [
+        "blank@1"
+      ]
+    },
+    {
+      "name": "seed:one-percent",
+      "spec": {
+        "referenceRole": "scene",
+        "generatingStep": "Draining your battery",
+        "copy": {
+          "refTitle": "Choose the scene",
+          "refSub": "Replaces the scene you removed. You will be put into this image in place of its character.",
+          "photoTitle": "Choose your photo",
+          "photoSub": "Replaces Photo 1 you removed. This is the person who runs out of battery.",
+          "bothSub": "You removed both images. Start with your photo, then pick the scene to put yourself in.",
+          "refNeed": "a scene"
+        },
+        "examples": {
+          "battery": [
+            "2%",
+            "0%",
+            "99%"
+          ]
+        },
+        "ideas": [
+          {
+            "label": "1% energy",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the slumped pose in the corner, the charger cable and the glowing red battery sign, and set the battery to "
+              },
+              {
+                "kind": "blank",
+                "key": "battery",
+                "placeholder": "a battery level",
+                "defaultValue": "1%"
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "label": "Change text",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "In "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": ", change the battery reading to "
+              },
+              {
+                "kind": "blank",
+                "key": "battery",
+                "placeholder": "a battery level",
+                "defaultValue": "1%"
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the neon style, size and position."
+              }
+            ]
+          },
+          {
+            "label": "Change overall style",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", rendered as "
+              },
+              {
+                "kind": "blank",
+                "key": "style2",
+                "placeholder": "your preferred style",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the battery sign."
+              }
+            ]
+          },
+          {
+            "label": "Change background",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", and change the room to "
+              },
+              {
+                "kind": "blank",
+                "key": "bg2",
+                "placeholder": "your preferred setting",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      "problems": [],
+      "worstCase": 242,
+      "capabilities": [
+        "blank@1"
+      ]
+    },
+    {
+      "name": "seed:french-afternoon",
+      "spec": {
+        "referenceRole": "scene",
+        "generatingStep": "Chasing the afternoon light",
+        "copy": {
+          "refTitle": "Choose the scene",
+          "refSub": "Replaces the scene you removed. You will be put into this image in place of its subject.",
+          "photoTitle": "Choose your photo",
+          "photoSub": "Replaces Photo 1 you removed. This is the person who goes into the scene.",
+          "bothSub": "You removed both images. Start with your photo, then pick the scene to put yourself in.",
+          "refNeed": "a scene"
+        },
+        "ideas": [
+          {
+            "label": "French afternoon",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the low golden sun, the lens flare and sparkle, the stone wall and shuttered window, and the table setting."
+              }
+            ]
+          },
+          {
+            "label": "Change mood",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", with "
+              },
+              {
+                "kind": "blank",
+                "key": "mood",
+                "placeholder": "your preferred light",
+                "defaultValue": "warm, low golden-hour"
+              },
+              {
+                "kind": "text",
+                "text": " light."
+              }
+            ]
+          },
+          {
+            "label": "Change background",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", and change the setting to "
+              },
+              {
+                "kind": "blank",
+                "key": "bg2",
+                "placeholder": "your preferred setting",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "label": "Change outfit",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", dressed in "
+              },
+              {
+                "kind": "blank",
+                "key": "outfit",
+                "placeholder": "your preferred outfit",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the light and the setting."
+              }
+            ]
+          }
+        ]
+      },
+      "problems": [],
+      "worstCase": 173,
+      "capabilities": [
+        "blank@1"
+      ]
+    },
+    {
+      "name": "seed:sketch-journal",
+      "spec": {
+        "referenceRole": "scene",
+        "generatingStep": "Sketching your page",
+        "copy": {
+          "refTitle": "Choose the page",
+          "refSub": "Replaces the page you removed. You will be drawn onto this sketchbook page in place of its subject.",
+          "photoTitle": "Choose your photo",
+          "photoSub": "Replaces Photo 1 you removed. This is the person who gets sketched.",
+          "bothSub": "You removed both images. Start with your photo, then pick the page to be drawn onto.",
+          "refNeed": "a page"
+        },
+        "examples": {
+          "subtitle": [
+            "SUNDAY RUN CLUB",
+            "CITY WALK DIARIES",
+            "COFFEE CRAWL"
+          ]
+        },
+        "ideas": [
+          {
+            "label": "Sketch journal",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the spiral sketchbook page, the hand-lettered masthead, the doodles and comic bubbles and the colour-palette column, and set the subtitle to "
+              },
+              {
+                "kind": "blank",
+                "key": "subtitle",
+                "placeholder": "your subtitle",
+                "defaultValue": "GOLF DAY VIBES"
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "label": "Change text",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "In "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": ", change the subtitle to "
+              },
+              {
+                "kind": "blank",
+                "key": "subtitle",
+                "placeholder": "your subtitle",
+                "defaultValue": "GOLF DAY VIBES"
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the hand-lettered style, size and position."
+              }
+            ]
+          },
+          {
+            "label": "Replace visual elements",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", and swap the doodles and comic bubbles for "
+              },
+              {
+                "kind": "blank",
+                "key": "marks",
+                "placeholder": "your preferred graphics",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "label": "Change outfit",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", dressed in "
+              },
+              {
+                "kind": "blank",
+                "key": "outfit",
+                "placeholder": "your preferred outfit",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the sketchbook page."
+              }
+            ]
+          }
+        ]
+      },
+      "problems": [],
+      "worstCase": 276,
+      "capabilities": [
+        "blank@1"
+      ]
+    },
+    {
+      "name": "seed:paper-doll",
+      "spec": {
+        "referenceRole": "scene",
+        "generatingStep": "Cutting out your paper doll",
+        "copy": {
+          "refTitle": "Choose the scene",
+          "refSub": "Replaces the scene you removed. You will be cut out into this image in place of its subject.",
+          "photoTitle": "Choose your photo",
+          "photoSub": "Replaces Photo 1 you removed. This is the person who becomes the paper doll.",
+          "bothSub": "You removed both images. Start with your photo, then pick the scene to be cut into.",
+          "refNeed": "a scene"
+        },
+        "ideas": [
+          {
+            "label": "Editorial de Papel",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", as a hand-drawn paper cut-out: crayon-and-pencil clothing on white paper with visible cut edges and a drop shadow, over the real photographed background."
+              }
+            ]
+          },
+          {
+            "label": "Change overall style",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Change the overall style of "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " to "
+              },
+              {
+                "kind": "blank",
+                "key": "style2",
+                "placeholder": "your preferred style",
+                "defaultValue": "a hand-drawn paper cut-out"
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the original composition and content."
+              }
+            ]
+          },
+          {
+            "label": "Change background",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", as a paper cut-out, and change the background to "
+              },
+              {
+                "kind": "blank",
+                "key": "bg2",
+                "placeholder": "your preferred background",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "label": "Change outfit",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", as a paper cut-out wearing "
+              },
+              {
+                "kind": "blank",
+                "key": "outfit",
+                "placeholder": "your preferred outfit",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      "problems": [],
+      "worstCase": 199,
+      "capabilities": [
+        "blank@1"
+      ]
+    },
+    {
+      "name": "seed:crayon-canyon",
+      "spec": {
+        "referenceRole": "scene",
+        "generatingStep": "Scribbling over the canyon",
+        "copy": {
+          "refTitle": "Choose the scene",
+          "refSub": "Replaces the scene you removed. You will be put into this image in place of its subject.",
+          "photoTitle": "Choose your photo",
+          "photoSub": "Replaces Photo 1 you removed. This is the person who goes into it.",
+          "bothSub": "You removed both images. Start with your photo, then pick the scene to put yourself in.",
+          "refNeed": "a scene"
+        },
+        "ideas": [
+          {
+            "label": "Crayon canyon",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", sitting on the rock reading, keeping the photographed canyon and the crayon scribbles drawn over it: the outlined clouds, the colour streaks across the cliffs, the scribbled rocks and the doodled flowers."
+              }
+            ]
+          },
+          {
+            "label": "Change background",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", and change the background to "
+              },
+              {
+                "kind": "blank",
+                "key": "bg2",
+                "placeholder": "your preferred background",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "label": "Change outfit",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", dressed in "
+              },
+              {
+                "kind": "blank",
+                "key": "outfit",
+                "placeholder": "your preferred outfit",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the pose and the crayon scribbles."
+              }
+            ]
+          }
+        ]
+      },
+      "problems": [],
+      "worstCase": 250,
+      "capabilities": [
+        "blank@1"
+      ]
+    },
+    {
+      "name": "seed:sketchbook-adoration",
+      "spec": {
+        "referenceRole": "scene",
+        "generatingStep": "Filling the sketchbook",
+        "copy": {
+          "refTitle": "Choose the page",
+          "refSub": "Replaces the page you removed. You will be put into this image in place of its subject.",
+          "photoTitle": "Choose your photo",
+          "photoSub": "Replaces Photo 1 you removed. This is the person drawn all over the page.",
+          "bothSub": "You removed both images. Start with your photo, then pick the page to put yourself in.",
+          "refNeed": "a page"
+        },
+        "ideas": [
+          {
+            "label": "Sketchbook adoration",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace every illustrated figure in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", so the whole page is drawn of them, keeping the fashion-illustration style, the many poses and outfits, the lipstick marks, hearts and handwritten notes on white paper."
+              }
+            ]
+          },
+          {
+            "label": "Change outfit",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace every illustrated figure in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", drawn in "
+              },
+              {
+                "kind": "blank",
+                "key": "outfit",
+                "placeholder": "your preferred outfits",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the page layout and the notes."
+              }
+            ]
+          },
+          {
+            "label": "Change overall style",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace every illustrated figure in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", drawn as "
+              },
+              {
+                "kind": "blank",
+                "key": "style2",
+                "placeholder": "your preferred style",
+                "defaultValue": "fashion illustrations"
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the page layout."
+              }
+            ]
+          }
+        ]
+      },
+      "problems": [],
+      "worstCase": 228,
+      "capabilities": [
+        "blank@1"
+      ]
+    },
+    {
+      "name": "seed:chrome-stars",
+      "spec": {
+        "referenceRole": "scene",
+        "generatingStep": "Polishing the chrome stars",
+        "copy": {
+          "refTitle": "Choose the frame",
+          "refSub": "Replaces the frame you removed. You will be put into this image in place of its subject.",
+          "photoTitle": "Choose your photo",
+          "photoSub": "Replaces Photo 1 you removed. This is the person who goes into it.",
+          "bothSub": "You removed both images. Start with your photo, then pick the frame to put yourself in.",
+          "refNeed": "a frame"
+        },
+        "ideas": [
+          {
+            "label": "Chrome stars",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", as a black-and-white close-up inside the film-negative frame, keeping the dusty-blue backdrop and the scattered chrome stars."
+              }
+            ]
+          },
+          {
+            "label": "Change background",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", and change the backdrop colour to "
+              },
+              {
+                "kind": "blank",
+                "key": "bg2",
+                "placeholder": "your preferred colour",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the film frame and the chrome stars."
+              }
+            ]
+          },
+          {
+            "label": "Replace visual elements",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", and swap the chrome stars for "
+              },
+              {
+                "kind": "blank",
+                "key": "marks",
+                "placeholder": "your preferred graphics",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      "problems": [],
+      "worstCase": 206,
+      "capabilities": [
+        "blank@1"
+      ]
+    },
+    {
+      "name": "seed:big-head",
+      "spec": {
+        "referenceRole": "scene",
+        "generatingStep": "Inflating your head",
+        "copy": {
+          "refTitle": "Choose the scene",
+          "refSub": "Replaces the scene you removed. You will be put into this image in place of its subject.",
+          "photoTitle": "Choose your photo",
+          "photoSub": "Replaces Photo 1 you removed. This is the person who goes into it.",
+          "bothSub": "You removed both images. Start with your photo, then pick the scene to put yourself in.",
+          "refNeed": "a scene"
+        },
+        "ideas": [
+          {
+            "label": "Big head",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": " as a big-head caricature — an oversized head on a small body, mid-stride — keeping the airport runway, the plane overhead, the wide-angle lens and the bright sky."
+              }
+            ]
+          },
+          {
+            "label": "Change background",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", and change the background to "
+              },
+              {
+                "kind": "blank",
+                "key": "bg2",
+                "placeholder": "your preferred background",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "label": "Change outfit",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", dressed in "
+              },
+              {
+                "kind": "blank",
+                "key": "outfit",
+                "placeholder": "your preferred outfit",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the big-head proportions and the runway."
+              }
+            ]
+          }
+        ]
+      },
+      "problems": [],
+      "worstCase": 207,
+      "capabilities": [
+        "blank@1"
+      ]
+    },
+    {
+      "name": "seed:skyline-perch",
+      "spec": {
+        "referenceRole": "scene",
+        "generatingStep": "Climbing the tower",
+        "copy": {
+          "refTitle": "Choose the scene",
+          "refSub": "Replaces the scene you removed. You will be put into this image in place of its subject.",
+          "photoTitle": "Choose your photo",
+          "photoSub": "Replaces Photo 1 you removed. This is the person who goes into it.",
+          "bothSub": "You removed both images. Start with your photo, then pick the scene to put yourself in.",
+          "refNeed": "a scene"
+        },
+        "ideas": [
+          {
+            "label": "Skyline perch",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the seated woman in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the drink in hand, the two masked climbers behind, the antenna mast, the grated platform and the city far below."
+              }
+            ]
+          },
+          {
+            "label": "Change time of day",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the seated woman in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", with the sky at "
+              },
+              {
+                "kind": "blank",
+                "key": "mood",
+                "placeholder": "your preferred time of day",
+                "defaultValue": "sunset"
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "label": "Change outfit",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the seated woman in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", dressed in "
+              },
+              {
+                "kind": "blank",
+                "key": "outfit",
+                "placeholder": "your preferred outfit",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the tower and the city."
+              }
+            ]
+          }
+        ]
+      },
+      "problems": [],
+      "worstCase": 176,
+      "capabilities": [
+        "blank@1"
+      ]
+    },
+    {
+      "name": "seed:grad-tungtung",
+      "spec": {
+        "referenceRole": "scene",
+        "generatingStep": "Posing with your grad buddy",
+        "copy": {
+          "refTitle": "Choose the scene",
+          "refSub": "Replaces the scene you removed. You will be put into this image in place of its subject.",
+          "photoTitle": "Choose your photo",
+          "photoSub": "Replaces Photo 1 you removed. This is the person who goes into it.",
+          "bothSub": "You removed both images. Start with your photo, then pick the scene to put yourself in.",
+          "refNeed": "a scene"
+        },
+        "ideas": [
+          {
+            "label": "Grad & Tung Tung",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the graduate in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the cap, gown and bouquet, the campus path, and the tall wooden character with big eyes standing beside them with its arm around their shoulder."
+              }
+            ]
+          },
+          {
+            "label": "Change the buddy",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the graduate in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", and replace the wooden character with "
+              },
+              {
+                "kind": "blank",
+                "key": "buddy",
+                "placeholder": "your preferred character",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the arm around their shoulder."
+              }
+            ]
+          },
+          {
+            "label": "Change background",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", and change the background to "
+              },
+              {
+                "kind": "blank",
+                "key": "bg2",
+                "placeholder": "your preferred background",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "label": "Change outfit",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", dressed in "
+              },
+              {
+                "kind": "blank",
+                "key": "outfit",
+                "placeholder": "your preferred outfit",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the wooden character beside them."
+              }
+            ]
+          }
+        ]
+      },
+      "problems": [],
+      "worstCase": 206,
+      "capabilities": [
+        "blank@1"
+      ]
+    },
+    {
+      "name": "seed:soft-film",
+      "spec": {
+        "referenceRole": "scene",
+        "generatingStep": "Developing your film",
+        "copy": {
+          "refTitle": "Choose the collage",
+          "refSub": "Replaces the collage you removed. You will be put into this image in place of its subject.",
+          "photoTitle": "Choose your photo",
+          "photoSub": "Replaces Photo 1 you removed. These are the people who go into it.",
+          "bothSub": "You removed both images. Start with your photo, then pick the collage to put yourself in.",
+          "refNeed": "a collage"
+        },
+        "ideas": [
+          {
+            "label": "Soft film",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the couple in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with the people in "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the two story frames side by side — the held hands against the mountains, and the three dancing shots on the hillside — with the soft, faded film look."
+              }
+            ]
+          },
+          {
+            "label": "Change background",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the people in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with the people in "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", and change the background to "
+              },
+              {
+                "kind": "blank",
+                "key": "bg2",
+                "placeholder": "your preferred background",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "label": "Change outfit",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the people in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with the people in "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", dressed in "
+              },
+              {
+                "kind": "blank",
+                "key": "outfit",
+                "placeholder": "your preferred outfit",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the soft film look."
+              }
+            ]
+          }
+        ]
+      },
+      "problems": [],
+      "worstCase": 219,
+      "capabilities": [
+        "blank@1"
+      ]
+    },
+    {
+      "name": "seed:photo-stack",
+      "spec": {
+        "referenceRole": "scene",
+        "generatingStep": "Clipping up your photos",
+        "copy": {
+          "refTitle": "Choose the collage",
+          "refSub": "Replaces the collage you removed. You will be put into this image in place of its subject.",
+          "photoTitle": "Choose your photo",
+          "photoSub": "Replaces Photo 1 you removed. This is the person in both photos.",
+          "bothSub": "You removed both images. Start with your photo, then pick the collage to put yourself in.",
+          "refNeed": "a collage"
+        },
+        "examples": {
+          "letters": [
+            "LOVE",
+            "PARIS",
+            "SUMMER"
+          ]
+        },
+        "ideas": [
+          {
+            "label": "Photo stack",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in both stacked photos in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the metal clip, the green shelves, the pennants, the torn receipt and the stars, and make the cut-out letters down the left spell "
+              },
+              {
+                "kind": "blank",
+                "key": "letters",
+                "placeholder": "your word",
+                "defaultValue": "FIFA"
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "label": "Change text",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "In "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": ", make the cut-out letters down the left spell "
+              },
+              {
+                "kind": "blank",
+                "key": "letters",
+                "placeholder": "your word",
+                "defaultValue": "FIFA"
+              },
+              {
+                "kind": "text",
+                "text": ", keeping their ransom-note style and position."
+              }
+            ]
+          },
+          {
+            "label": "Change background",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", and change the background to "
+              },
+              {
+                "kind": "blank",
+                "key": "bg2",
+                "placeholder": "your preferred background",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "label": "Change outfit",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", dressed in "
+              },
+              {
+                "kind": "blank",
+                "key": "outfit",
+                "placeholder": "your preferred outfit",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the collage layout."
+              }
+            ]
+          }
+        ]
+      },
+      "problems": [],
+      "worstCase": 288,
+      "capabilities": [
+        "blank@1"
+      ]
+    },
+    {
+      "name": "seed:retro-badge",
+      "spec": {
+        "referenceRole": "scene",
+        "generatingStep": "Stamping your enamel pin",
+        "copy": {
+          "refTitle": "Choose the poster",
+          "refSub": "Replaces the poster you removed. You will be put into this image in place of its subject.",
+          "photoTitle": "Choose your photo",
+          "photoSub": "Replaces Photo 1 you removed. This is the person who goes into it.",
+          "bothSub": "You removed both images. Start with your photo, then pick the poster to put yourself in.",
+          "refNeed": "a poster"
+        },
+        "examples": {
+          "caption": [
+            "SUNDAY CLUB — 2026",
+            "MAYA — EST. 1999",
+            "CITY GIRL — 2026"
+          ]
+        },
+        "ideas": [
+          {
+            "label": "Enamel pin",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": " in both panes: the lower pane the photograph of them in the same crouched pose, the upper pane an enamel pin drawn of that same photo on blue felt, captioned "
+              },
+              {
+                "kind": "blank",
+                "key": "caption",
+                "placeholder": "your caption",
+                "defaultValue": "TAMA DENSHA — 2026"
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "label": "Change text",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "In "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": ", change the caption under the pin to "
+              },
+              {
+                "kind": "blank",
+                "key": "caption",
+                "placeholder": "your caption",
+                "defaultValue": "TAMA DENSHA — 2026"
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the font, size and position."
+              }
+            ]
+          },
+          {
+            "label": "Change background",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", and change the background to "
+              },
+              {
+                "kind": "blank",
+                "key": "bg2",
+                "placeholder": "your preferred background",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "label": "Change outfit",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", dressed in "
+              },
+              {
+                "kind": "blank",
+                "key": "outfit",
+                "placeholder": "your preferred outfit",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the pose, so the pin still matches the photo."
+              }
+            ]
+          }
+        ]
+      },
+      "problems": [],
+      "worstCase": 284,
+      "capabilities": [
+        "blank@1"
+      ]
+    },
+    {
+      "name": "seed:rooftop-banner",
+      "spec": {
+        "referenceRole": "scene",
+        "generatingStep": "Dropping your banner",
+        "copy": {
+          "refTitle": "Choose the scene",
+          "refSub": "Replaces the scene you removed. You will be put into this image in place of its subject.",
+          "photoTitle": "Choose your photo",
+          "photoSub": "Replaces Photo 1 you removed. This is the person who goes into it.",
+          "bothSub": "You removed both images. Start with your photo, then pick the scene to put yourself in.",
+          "refNeed": "a scene"
+        },
+        "examples": {
+          "banner": [
+            "Out of office, permanently",
+            "Happy birthday, Maya",
+            "Sorry I missed your call"
+          ]
+        },
+        "ideas": [
+          {
+            "label": "Banner drop",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person standing on the mast in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the high-rise, the antenna mast and the black banner hanging from it, and write "
+              },
+              {
+                "kind": "blank",
+                "key": "banner",
+                "placeholder": "your banner text",
+                "defaultValue": "Main character energy"
+              },
+              {
+                "kind": "text",
+                "text": " on the banner in the same white hand-painted lettering."
+              }
+            ]
+          },
+          {
+            "label": "Change text",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "In "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": ", change the words on the black banner to "
+              },
+              {
+                "kind": "blank",
+                "key": "banner",
+                "placeholder": "your banner text",
+                "defaultValue": "Main character energy"
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the white hand-painted lettering and the angle of the banner."
+              }
+            ]
+          },
+          {
+            "label": "Change background",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", and change the background to "
+              },
+              {
+                "kind": "blank",
+                "key": "bg2",
+                "placeholder": "your preferred background",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "label": "Change outfit",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", dressed in "
+              },
+              {
+                "kind": "blank",
+                "key": "outfit",
+                "placeholder": "your preferred outfit",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the mast and the banner."
+              }
+            ]
+          }
+        ]
+      },
+      "problems": [],
+      "worstCase": 291,
+      "capabilities": [
+        "blank@1"
+      ]
+    },
+    {
+      "name": "seed:rooftop-banner-2",
+      "spec": {
+        "referenceIsPhoto": true,
+        "generatingStep": "Repainting your banner",
+        "copy": {
+          "refTitle": "Choose the scene",
+          "refSub": "Replaces the scene you removed. Its banner is the one that gets rewritten.",
+          "photoTitle": "Choose the scene",
+          "photoSub": "Replaces Photo 1 you removed. This is the picture whose banner is rewritten.",
+          "bothSub": "You removed the scene. Pick the picture whose banner you want to rewrite.",
+          "refNeed": "a scene"
+        },
+        "examples": {
+          "banner": [
+            "Out of office, permanently",
+            "Happy birthday, Maya",
+            "Sorry I missed your call"
+          ]
+        },
+        "ideas": [
+          {
+            "label": "Banner drop",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "In "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", change the words on the black banner to "
+              },
+              {
+                "kind": "blank",
+                "key": "banner",
+                "placeholder": "your banner text",
+                "defaultValue": "Main character energy"
+              },
+              {
+                "kind": "text",
+                "text": ", in the same white hand-painted lettering, keeping everything else exactly as it is."
+              }
+            ]
+          }
+        ]
+      },
+      "problems": [],
+      "worstCase": 218,
+      "capabilities": [
+        "blank@1"
+      ]
+    },
+    {
+      "name": "seed:trainer-card",
+      "spec": {
+        "referenceRole": "scene",
+        "generatingStep": "Printing your trainer card",
+        "copy": {
+          "refTitle": "Choose the scene",
+          "refSub": "Replaces the scene you removed. You will be put into this image in place of its subject.",
+          "photoTitle": "Choose your photo",
+          "photoSub": "Replaces Photo 1 you removed. This is the person who goes into it.",
+          "bothSub": "You removed both images. Start with your photo, then pick the scene to put yourself in.",
+          "refNeed": "a scene"
+        },
+        "examples": {
+          "cardName": [
+            "Coffee Trainer",
+            "Gym Leader Maya",
+            "Weekend Champion"
+          ]
+        },
+        "ideas": [
+          {
+            "label": "Trainer card",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", both the photographed person and their illustration on the holographic trainer card, keeping the ice cream, the street and the card layout, and title the card "
+              },
+              {
+                "kind": "blank",
+                "key": "cardName",
+                "placeholder": "your card name",
+                "defaultValue": "Eevee's Partner"
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "label": "Change text",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "In "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": ", change the title of the trainer card to "
+              },
+              {
+                "kind": "blank",
+                "key": "cardName",
+                "placeholder": "your card name",
+                "defaultValue": "Eevee's Partner"
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the card font and layout."
+              }
+            ]
+          },
+          {
+            "label": "Change background",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", and change the background to "
+              },
+              {
+                "kind": "blank",
+                "key": "bg2",
+                "placeholder": "your preferred background",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "label": "Change outfit",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", dressed in "
+              },
+              {
+                "kind": "blank",
+                "key": "outfit",
+                "placeholder": "your preferred outfit",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the trainer card."
+              }
+            ]
+          }
+        ]
+      },
+      "problems": [],
+      "worstCase": 286,
+      "capabilities": [
+        "blank@1"
+      ]
+    },
+    {
+      "name": "seed:profile-breakout",
+      "spec": {
+        "referenceRole": "scene",
+        "generatingStep": "Tearing through your profile",
+        "copy": {
+          "refTitle": "Choose the profile",
+          "refSub": "Replaces the profile you removed. You will be put into this image in place of its subject.",
+          "photoTitle": "Choose your photo",
+          "photoSub": "Replaces Photo 1 you removed. This is the person who goes into it.",
+          "bothSub": "You removed both images. Start with your photo, then pick the profile to put yourself in.",
+          "refNeed": "a profile"
+        },
+        "examples": {
+          "username": [
+            "maya.jpg",
+            "sam.wav",
+            "not.a.bot"
+          ],
+          "bio": [
+            "coffee first, then everything else",
+            "chasing golden hour",
+            "professional overthinker"
+          ]
+        },
+        "ideas": [
+          {
+            "label": "Profile breakout",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": " everywhere they appear — bursting through the torn paper, the profile picture, the highlight circles and the grid — keeping the profile layout, with the username "
+              },
+              {
+                "kind": "blank",
+                "key": "username",
+                "placeholder": "your username",
+                "defaultValue": "lianne"
+              },
+              {
+                "kind": "text",
+                "text": " and the bio "
+              },
+              {
+                "kind": "blank",
+                "key": "bio",
+                "placeholder": "your bio",
+                "defaultValue": "music, fashion & everything in between"
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "label": "Change text",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "In "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": ", change the username to "
+              },
+              {
+                "kind": "blank",
+                "key": "username",
+                "placeholder": "your username",
+                "defaultValue": "lianne"
+              },
+              {
+                "kind": "text",
+                "text": " and the bio to "
+              },
+              {
+                "kind": "blank",
+                "key": "bio",
+                "placeholder": "your bio",
+                "defaultValue": "music, fashion & everything in between"
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the profile layout."
+              }
+            ]
+          },
+          {
+            "label": "Change background",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", and change the background to "
+              },
+              {
+                "kind": "blank",
+                "key": "bg2",
+                "placeholder": "your preferred background",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          },
+          {
+            "label": "Change outfit",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Replace the person in "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": ", dressed in "
+              },
+              {
+                "kind": "blank",
+                "key": "outfit",
+                "placeholder": "your preferred outfit",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the torn-paper breakout."
+              }
+            ]
+          }
+        ]
+      },
+      "problems": [],
+      "worstCase": 381,
+      "capabilities": [
+        "blank@1"
+      ]
+    },
+    {
+      "name": "seed:fluted-glass",
+      "spec": {
+        "generatingStep": "Applying Fluted glass",
+        "copy": {
+          "refTitle": "Choose a style reference",
+          "refSub": "Replaces the reference you removed. Your photo will be restyled to look like this image.",
+          "photoTitle": "Choose the photo to edit",
+          "photoSub": "Replaces Photo 1 you removed. This is the photo the template changes.",
+          "bothSub": "You removed both images. Start with the photo the template changes, then pick a style reference.",
+          "refNeed": "a style reference"
+        },
+        "examples": {
+          "prop": [
+            "a silver chain",
+            "round sunglasses",
+            "a knit beanie"
+          ],
+          "light": [
+            "warm, golden",
+            "cool, blue-hour",
+            "hard, direct"
+          ]
+        },
+        "ideas": [
+          {
+            "label": "Fluted glass",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Place "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": " behind fluted glass in the style of "
+              },
+              {
+                "kind": "image",
+                "role": "ref"
+              },
+              {
+                "kind": "text",
+                "text": ", wearing "
+              },
+              {
+                "kind": "blank",
+                "key": "prop",
+                "placeholder": "an accessory",
+                "defaultValue": "white headphones"
+              },
+              {
+                "kind": "text",
+                "text": ", with "
+              },
+              {
+                "kind": "blank",
+                "key": "light",
+                "placeholder": "lighting",
+                "defaultValue": "soft, diffused"
+              },
+              {
+                "kind": "text",
+                "text": " light and a grey ribbed backdrop."
+              }
+            ]
+          },
+          {
+            "label": "Change background",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Change the background of "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": " to "
+              },
+              {
+                "kind": "blank",
+                "key": "bg2",
+                "placeholder": "your preferred background",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": ", while keeping the subject and composition."
+              }
+            ]
+          },
+          {
+            "label": "Change lighting",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Relight "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": " with "
+              },
+              {
+                "kind": "blank",
+                "key": "light2",
+                "placeholder": "your preferred lighting",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the face and expression unchanged."
+              }
+            ]
+          },
+          {
+            "label": "Change outfit",
+            "isTemplate": false,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Dress the person in "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": " in "
+              },
+              {
+                "kind": "blank",
+                "key": "outfit",
+                "placeholder": "your preferred outfit",
+                "defaultValue": ""
+              },
+              {
+                "kind": "text",
+                "text": ", keeping the pose and background."
+              }
+            ]
+          }
+        ]
+      },
+      "problems": [],
+      "worstCase": 270,
+      "capabilities": [
+        "blank@1"
+      ]
+    }
+  ],
+  "compose": [
+    {
+      "name": "pin sheet, everything",
+      "spec": {
+        "ideas": [
+          {
+            "label": "x",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Turn the person in "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": " into an enamel-pin illustration, surrounded by enamel pins for: "
+              },
+              {
+                "kind": "list",
+                "key": "hobbies",
+                "placeholder": "your hobbies"
+              },
+              {
+                "kind": "optional",
+                "key": "name",
+                "segments": [
+                  {
+                    "kind": "text",
+                    "text": ", a name tag reading "
+                  },
+                  {
+                    "kind": "blank",
+                    "key": "name",
+                    "placeholder": "your name",
+                    "defaultValue": ""
+                  }
+                ]
+              },
+              {
+                "kind": "optional",
+                "key": "trait",
+                "segments": [
+                  {
+                    "kind": "text",
+                    "text": ", a second tag reading "
+                  },
+                  {
+                    "kind": "blank",
+                    "key": "trait",
+                    "placeholder": "a word",
+                    "defaultValue": ""
+                  }
+                ]
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "generatingStep": "x",
+        "copy": {
+          "refTitle": "",
+          "refSub": "",
+          "photoTitle": "",
+          "photoSub": "",
+          "bothSub": "",
+          "refNeed": ""
+        },
+        "inputs": [
+          {
+            "kind": "text",
+            "key": "name",
+            "label": "NAME",
+            "required": false,
+            "maxLength": 12
+          },
+          {
+            "kind": "text",
+            "key": "trait",
+            "label": "ONE WORD",
+            "required": false,
+            "maxLength": 14
+          },
+          {
+            "kind": "list",
+            "key": "hobbies",
+            "label": "HOBBIES",
+            "itemLabel": "hobby",
+            "required": true,
+            "min": 3,
+            "max": 8,
+            "itemMaxLength": 20,
+            "suggestions": [
+              "tennis"
+            ]
+          }
+        ]
+      },
+      "values": {
+        "hobbies": "tennis\ncooking\ncamera",
+        "name": "Janice",
+        "trait": "curious"
+      },
+      "text": "Turn the person in @Photo 1 into an enamel-pin illustration, surrounded by enamel pins for: tennis, cooking, camera, a name tag reading Janice, a second tag reading curious."
+    },
+    {
+      "name": "pin sheet, hobbies only",
+      "spec": {
+        "ideas": [
+          {
+            "label": "x",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Turn the person in "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": " into an enamel-pin illustration, surrounded by enamel pins for: "
+              },
+              {
+                "kind": "list",
+                "key": "hobbies",
+                "placeholder": "your hobbies"
+              },
+              {
+                "kind": "optional",
+                "key": "name",
+                "segments": [
+                  {
+                    "kind": "text",
+                    "text": ", a name tag reading "
+                  },
+                  {
+                    "kind": "blank",
+                    "key": "name",
+                    "placeholder": "your name",
+                    "defaultValue": ""
+                  }
+                ]
+              },
+              {
+                "kind": "optional",
+                "key": "trait",
+                "segments": [
+                  {
+                    "kind": "text",
+                    "text": ", a second tag reading "
+                  },
+                  {
+                    "kind": "blank",
+                    "key": "trait",
+                    "placeholder": "a word",
+                    "defaultValue": ""
+                  }
+                ]
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "generatingStep": "x",
+        "copy": {
+          "refTitle": "",
+          "refSub": "",
+          "photoTitle": "",
+          "photoSub": "",
+          "bothSub": "",
+          "refNeed": ""
+        },
+        "inputs": [
+          {
+            "kind": "text",
+            "key": "name",
+            "label": "NAME",
+            "required": false,
+            "maxLength": 12
+          },
+          {
+            "kind": "text",
+            "key": "trait",
+            "label": "ONE WORD",
+            "required": false,
+            "maxLength": 14
+          },
+          {
+            "kind": "list",
+            "key": "hobbies",
+            "label": "HOBBIES",
+            "itemLabel": "hobby",
+            "required": true,
+            "min": 3,
+            "max": 8,
+            "itemMaxLength": 20,
+            "suggestions": [
+              "tennis"
+            ]
+          }
+        ]
+      },
+      "values": {
+        "hobbies": "tennis\ncooking\ncamera"
+      },
+      "text": "Turn the person in @Photo 1 into an enamel-pin illustration, surrounded by enamel pins for: tennis, cooking, camera."
+    },
+    {
+      "name": "pin sheet, repeats and blanks",
+      "spec": {
+        "ideas": [
+          {
+            "label": "x",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Turn the person in "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": " into an enamel-pin illustration, surrounded by enamel pins for: "
+              },
+              {
+                "kind": "list",
+                "key": "hobbies",
+                "placeholder": "your hobbies"
+              },
+              {
+                "kind": "optional",
+                "key": "name",
+                "segments": [
+                  {
+                    "kind": "text",
+                    "text": ", a name tag reading "
+                  },
+                  {
+                    "kind": "blank",
+                    "key": "name",
+                    "placeholder": "your name",
+                    "defaultValue": ""
+                  }
+                ]
+              },
+              {
+                "kind": "optional",
+                "key": "trait",
+                "segments": [
+                  {
+                    "kind": "text",
+                    "text": ", a second tag reading "
+                  },
+                  {
+                    "kind": "blank",
+                    "key": "trait",
+                    "placeholder": "a word",
+                    "defaultValue": ""
+                  }
+                ]
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "generatingStep": "x",
+        "copy": {
+          "refTitle": "",
+          "refSub": "",
+          "photoTitle": "",
+          "photoSub": "",
+          "bothSub": "",
+          "refNeed": ""
+        },
+        "inputs": [
+          {
+            "kind": "text",
+            "key": "name",
+            "label": "NAME",
+            "required": false,
+            "maxLength": 12
+          },
+          {
+            "kind": "text",
+            "key": "trait",
+            "label": "ONE WORD",
+            "required": false,
+            "maxLength": 14
+          },
+          {
+            "kind": "list",
+            "key": "hobbies",
+            "label": "HOBBIES",
+            "itemLabel": "hobby",
+            "required": true,
+            "min": 3,
+            "max": 8,
+            "itemMaxLength": 20,
+            "suggestions": [
+              "tennis"
+            ]
+          }
+        ]
+      },
+      "values": {
+        "hobbies": " tennis \n\nTennis\ncooking",
+        "name": ""
+      },
+      "text": "Turn the person in @Photo 1 into an enamel-pin illustration, surrounded by enamel pins for: tennis, cooking."
+    },
+    {
+      "name": "hashtags normalised",
+      "spec": {
+        "ideas": [
+          {
+            "label": "x",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Put "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": " in a polaroid with the caption "
+              },
+              {
+                "kind": "blank",
+                "key": "caption",
+                "placeholder": "your caption",
+                "defaultValue": ""
+              },
+              {
+                "kind": "optional",
+                "key": "tags",
+                "segments": [
+                  {
+                    "kind": "text",
+                    "text": " and the hashtags "
+                  },
+                  {
+                    "kind": "list",
+                    "key": "tags",
+                    "placeholder": "hashtags"
+                  }
+                ]
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "generatingStep": "x",
+        "copy": {
+          "refTitle": "",
+          "refSub": "",
+          "photoTitle": "",
+          "photoSub": "",
+          "bothSub": "",
+          "refNeed": ""
+        },
+        "inputs": [
+          {
+            "kind": "text",
+            "key": "caption",
+            "label": "CAPTION",
+            "required": true,
+            "maxLength": 40
+          },
+          {
+            "kind": "list",
+            "key": "tags",
+            "label": "HASHTAGS",
+            "required": false,
+            "max": 4,
+            "itemMaxLength": 20,
+            "itemTransform": "hashtag",
+            "join": " "
+          }
+        ]
+      },
+      "values": {
+        "caption": "Summer",
+        "tags": "beach day\n#sun\n!!!"
+      },
+      "text": "Put @Photo 1 in a polaroid with the caption Summer and the hashtags #beachday #sun."
+    },
+    {
+      "name": "caption missing",
+      "spec": {
+        "ideas": [
+          {
+            "label": "x",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "Put "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": " in a polaroid with the caption "
+              },
+              {
+                "kind": "blank",
+                "key": "caption",
+                "placeholder": "your caption",
+                "defaultValue": ""
+              },
+              {
+                "kind": "optional",
+                "key": "tags",
+                "segments": [
+                  {
+                    "kind": "text",
+                    "text": " and the hashtags "
+                  },
+                  {
+                    "kind": "list",
+                    "key": "tags",
+                    "placeholder": "hashtags"
+                  }
+                ]
+              },
+              {
+                "kind": "text",
+                "text": "."
+              }
+            ]
+          }
+        ],
+        "generatingStep": "x",
+        "copy": {
+          "refTitle": "",
+          "refSub": "",
+          "photoTitle": "",
+          "photoSub": "",
+          "bothSub": "",
+          "refNeed": ""
+        },
+        "inputs": [
+          {
+            "kind": "text",
+            "key": "caption",
+            "label": "CAPTION",
+            "required": true,
+            "maxLength": 40
+          },
+          {
+            "kind": "list",
+            "key": "tags",
+            "label": "HASHTAGS",
+            "required": false,
+            "max": 4,
+            "itemMaxLength": 20,
+            "itemTransform": "hashtag",
+            "join": " "
+          }
+        ]
+      },
+      "values": {},
+      "text": "Put @Photo 1 in a polaroid with the caption [your caption]."
+    },
+    {
+      "name": "choice",
+      "spec": {
+        "ideas": [
+          {
+            "label": "x",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "In "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": " use a "
+              },
+              {
+                "kind": "blank",
+                "key": "mood",
+                "placeholder": "a mood",
+                "defaultValue": ""
+              }
+            ]
+          }
+        ],
+        "generatingStep": "x",
+        "copy": {
+          "refTitle": "",
+          "refSub": "",
+          "photoTitle": "",
+          "photoSub": "",
+          "bothSub": "",
+          "refNeed": ""
+        },
+        "inputs": [
+          {
+            "kind": "choice",
+            "key": "mood",
+            "label": "MOOD",
+            "required": true,
+            "options": [
+              {
+                "value": "warm",
+                "label": "Warm"
+              },
+              {
+                "value": "cool",
+                "label": "Cool"
+              }
+            ]
+          }
+        ]
+      },
+      "values": {
+        "mood": "cool"
+      },
+      "text": "In @Photo 1 use a cool"
+    },
+    {
+      "name": "choice invalid",
+      "spec": {
+        "ideas": [
+          {
+            "label": "x",
+            "isTemplate": true,
+            "segments": [
+              {
+                "kind": "text",
+                "text": "In "
+              },
+              {
+                "kind": "image",
+                "role": "photo"
+              },
+              {
+                "kind": "text",
+                "text": " use a "
+              },
+              {
+                "kind": "blank",
+                "key": "mood",
+                "placeholder": "a mood",
+                "defaultValue": ""
+              }
+            ]
+          }
+        ],
+        "generatingStep": "x",
+        "copy": {
+          "refTitle": "",
+          "refSub": "",
+          "photoTitle": "",
+          "photoSub": "",
+          "bothSub": "",
+          "refNeed": ""
+        },
+        "inputs": [
+          {
+            "kind": "choice",
+            "key": "mood",
+            "label": "MOOD",
+            "required": true,
+            "options": [
+              {
+                "value": "warm",
+                "label": "Warm"
+              },
+              {
+                "value": "cool",
+                "label": "Cool"
+              }
+            ]
+          }
+        ]
+      },
+      "values": {
+        "mood": "zzz"
+      },
+      "text": "In @Photo 1 use a [a mood]"
+    }
+  ]
+}

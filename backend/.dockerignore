@@ -1,0 +1,50 @@
+# Build context exclusions for backend/Dockerfile.
+#
+# This is a second line of defence, not the only one: the Dockerfile COPYs
+# named paths rather than `.`, so nothing here is what keeps `testing/` out of
+# the image. Both exist because the two failure modes differ — a stray COPY
+# would ship the mock provider, and a fat context slows every build and leaks
+# whatever is sitting in the working tree into the daemon.
+
+# Virtualenv — never reusable inside the image (absolute paths, host wheels).
+.venv/
+venv/
+
+# Tool caches
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.coverage
+.coverage.*
+htmlcov/
+
+# Secrets. `.env.example` is names only and is committed, but it has no reason
+# to be in an image either.
+.env
+.env.*
+*.pem
+*.key
+
+# Local SQLite databases (§1.1's local-development compromise) and the
+# filesystem object store LocalObjectStore writes into.
+*.db
+*.db-shm
+*.db-wal
+.data/
+
+# The mock provider must be unreachable in production — see
+# app/providers/registry.py, and the header comment in the Dockerfile.
+testing/
+
+# Tests and their fixture images: dead weight in a runtime image, and the
+# fixtures are the largest thing in the directory.
+tests/
+
+# Not needed to build or run the service.
+Dockerfile
+.dockerignore
+.git/
+.gitignore

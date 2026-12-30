@@ -4,7 +4,7 @@
 
 **Portfolio project by [Osama Ehsaan](https://github.com/OsamaCodes62), 2026.** An AI photo editor for Android. You pick a photo, describe the change you want, and the app returns the edited picture.
 
-I released it on Google Play in 2026, and it is now unpublished. This page shows how it works. The source code is private.
+I released it on Google Play in 2026, and it is now unpublished. This repository holds the source code of the last version I worked on.
 
 | Home | Describe a change | Adjust by hand |
 | --- | --- | --- |
@@ -43,6 +43,16 @@ flowchart LR
 | Payments and ads | RevenueCat, AdMob |
 | Hosting | Railway, Google Cloud Run, Cloud Build |
 
+## What's in this repository
+
+| Folder | Contents |
+| --- | --- |
+| `mobile/` | The Android and iOS app |
+| `backend/` | The API, database migrations and tests |
+| `supabase/` | Database and email template setup |
+
+Account IDs, server addresses and API keys are replaced with placeholders, so the app won't connect to anything until you add your own. Template photos and demo videos are plain placeholders too. Some code comments mention planning documents that aren't published here.
+
 ## Credits
 
-The mobile app builds on the [PhotoLab](https://github.com/thedhruvhegde/photolab) editing engine by its original author. The API, AI editing, accounts, credits and deployment are my own work.
+The mobile app builds on the [PhotoLab](https://github.com/thedhruvhegde/photolab) editing engine by its original author, used under the [MIT License](mobile/LICENSE). The API, AI editing, accounts, credits and deployment are my own work.

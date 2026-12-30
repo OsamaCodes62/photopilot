@@ -1,0 +1,68 @@
+# Build, migrate, deploy — one Cloud Build run per release, same order Railway
+# used (pre-deploy `alembic upgrade head`, then switch traffic).
+#
+# The workspace is the repository root (what a branch trigger checks out), so
+# every step sets `dir: backend`. `scripts/cloudrun_deploy.sh` stages the same
+# layout for a manual deploy.
+#
+# The service, the migrate job and the gc job are created once by
+# `scripts/cloudrun_setup.sh`, which also attaches their variables and
+# secrets. This file only moves them to a new image: `gcloud run ... deploy`
+# without `--set-env-vars` keeps the configuration already on the resource.
+#
+# A failed migration fails the build before the service step runs.
+
+substitutions:
+  _REGION: us-west1
+  _TAG: manual # triggers pass _TAG=$SHORT_SHA; the deploy script passes the commit
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+steps:
+  - id: build
+    name: gcr.io/cloud-builders/docker
+    dir: backend
+    args:
+      - build
+      - -t
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/photopilot/api:${_TAG}
+      - .
+
+  - id: push
+    name: gcr.io/cloud-builders/docker
+    args: [push, "${_REGION}-docker.pkg.dev/$PROJECT_ID/photopilot/api:${_TAG}"]
+
+  - id: migrate
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: gcloud
+    args:
+      - run
+      - jobs
+      - deploy
+      - photopilot-migrate
+      - --region=${_REGION}
+      - --image=${_REGION}-docker.pkg.dev/$PROJECT_ID/photopilot/api:${_TAG}
+      - --execute-now
+      - --wait
+
+  - id: gc-job
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: gcloud
+    args:
+      - run
+      - jobs
+      - deploy
+      - photopilot-gc
+      - --region=${_REGION}
+      - --image=${_REGION}-docker.pkg.dev/$PROJECT_ID/photopilot/api:${_TAG}
+
+  - id: service
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - photopilot-api
+      - --region=${_REGION}
+      - --image=${_REGION}-docker.pkg.dev/$PROJECT_ID/photopilot/api:${_TAG}

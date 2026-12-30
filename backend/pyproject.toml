@@ -1,0 +1,78 @@
+[project]
+name = "photopilot-backend"
+version = "0.1.0"
+description = "PhotoPilot API — provider-agnostic AI photo editing service"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.141.1",
+    "uvicorn[standard]>=0.34",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.15.0",
+    "httpx>=0.28",
+    "sqlalchemy>=2.0.52",
+    "alembic>=1.14",
+    "asyncpg>=0.30",
+    "aiosqlite>=0.20",
+    "greenlet>=3.1",
+    "boto3>=1.43.89",
+    "pillow>=12.3.0",
+    "python-multipart>=0.0.32",
+    "rembg>=2.0.69",
+    "onnxruntime>=1.20",
+    "pymongo>=4.13",
+    "structlog>=24.4",
+    "pyjwt[crypto]>=2.10",
+    "cbor2>=5.6",
+    "google-auth>=2.35",
+    "google-cloud-storage>=3.17.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+    "pytest-cov>=6.0",
+    "respx>=0.22",
+    "mypy>=2.3.1",
+    "ruff>=0.8",
+    "types-boto3[s3]>=1.43",
+    "aiosqlite>=0.20",
+    "psycopg[binary]>=3.3.5",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+filterwarnings = ["error::DeprecationWarning:app.*"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_unreachable = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["boto3.*", "botocore.*", "cbor2.*", "google.*", "rembg", "rembg.*"]
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC", "S", "RUF"]
+ignore = ["S101", "B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "E501"]
+"testing/*" = ["S311"]
+"migrations/*" = ["E501", "I001"]

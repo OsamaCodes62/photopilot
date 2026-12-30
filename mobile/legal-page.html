@@ -1,0 +1,409 @@
+<title>PhotoPilot Legal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    --paper:#F5F2ED;
+    --ink:#1A1815;
+    --ink-secondary:rgba(26,24,21,.62);
+    --ink-tertiary:rgba(26,24,21,.42);
+    --hairline:rgba(26,24,21,.13);
+    --ember:#C25A2E;
+    --ember-fill:rgba(194,90,46,.08);
+    --ember-border:rgba(194,90,46,.35);
+    --card:rgba(26,24,21,.03);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#100F0E;
+      --ink:#F7F4EF;
+      --ink-secondary:rgba(247,244,239,.64);
+      --ink-tertiary:rgba(247,244,239,.42);
+      --hairline:rgba(247,244,239,.14);
+      --ember:#E07A4C;
+      --ember-fill:rgba(224,122,76,.12);
+      --ember-border:rgba(224,122,76,.4);
+      --card:rgba(247,244,239,.04);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#100F0E;
+    --ink:#F7F4EF;
+    --ink-secondary:rgba(247,244,239,.64);
+    --ink-tertiary:rgba(247,244,239,.42);
+    --hairline:rgba(247,244,239,.14);
+    --ember:#E07A4C;
+    --ember-fill:rgba(224,122,76,.12);
+    --ember-border:rgba(224,122,76,.4);
+    --card:rgba(247,244,239,.04);
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Instrument Sans',system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-inline:20px;
+  }
+  a{color:var(--ember)}
+  h1,h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;text-wrap:balance;letter-spacing:-.01em}
+
+  .topbar{
+    position:sticky;
+    top:env(safe-area-inset-top,0px);
+    z-index:20;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    padding:16px 4px;
+    background:var(--paper);
+    border-bottom:1px solid var(--hairline);
+  }
+  .wordmark{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    font-weight:500;
+    letter-spacing:.12em;
+    color:var(--ink-tertiary);
+  }
+  .tabs{display:flex;gap:6px}
+  .tabs a{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    letter-spacing:.04em;
+    text-decoration:none;
+    color:var(--ink-secondary);
+    padding:7px 13px;
+    border-radius:999px;
+    border:1px solid var(--hairline);
+    white-space:nowrap;
+  }
+  .tabs a.is-active{
+    color:var(--ember);
+    border-color:var(--ember-border);
+    background:var(--ember-fill);
+  }
+
+  main{max-width:640px;margin:0 auto;padding-bottom:64px}
+
+  .doc{padding-top:44px;scroll-margin-top:70px}
+  .doc + .doc{
+    margin-top:20px;
+    padding-top:48px;
+    border-top:1px solid var(--hairline);
+  }
+
+  h1{font-size:38px;line-height:1.05;margin:0 0 10px}
+  .meta{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    line-height:1.75;
+    color:var(--ink-tertiary);
+    margin:0 0 30px;
+  }
+  .meta b{color:var(--ink-secondary);font-weight:500}
+
+  .lede{
+    font-size:16.5px;
+    line-height:1.6;
+    color:var(--ink-secondary);
+    background:var(--card);
+    border:1px solid var(--hairline);
+    border-radius:14px;
+    padding:16px 18px;
+    margin:0 0 40px;
+  }
+
+  h2{font-size:22px;margin:40px 0 14px;color:var(--ink)}
+  p{font-size:16px;line-height:1.65;color:var(--ink-secondary);margin:0 0 14px}
+  p b, li b{color:var(--ink);font-weight:600}
+  ul,ol{margin:0 0 14px;padding-left:22px}
+  li{font-size:16px;line-height:1.65;color:var(--ink-secondary);margin-bottom:8px}
+
+  table{width:100%;border-collapse:collapse;margin:0 0 22px;font-size:15px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--hairline);vertical-align:top}
+  th{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.05em;color:var(--ink-tertiary);font-weight:500;text-transform:uppercase}
+  td{color:var(--ink-secondary);line-height:1.55}
+  .tablewrap{overflow-x:auto;margin:0 0 22px}
+
+  .callout{
+    border-left:3px solid var(--ember);
+    padding:2px 16px;
+    margin:22px 0;
+    background:var(--ember-fill);
+    border-radius:0 10px 10px 0;
+  }
+  .callout p{color:var(--ink-secondary);margin:12px 0}
+
+  footer{
+    max-width:640px;margin:0 auto;padding:32px 4px 40px;
+    border-top:1px solid var(--hairline);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;color:var(--ink-tertiary);
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  }
+  footer a{color:var(--ink-tertiary)}
+
+  @media (max-width:480px){
+    h1{font-size:32px}
+    .tabs a{padding:6px 10px;font-size:11px}
+  }
+</style>
+
+<div class="topbar">
+  <span class="wordmark">PHOTOPILOT</span>
+  <nav class="tabs" id="tabs">
+    <a href="#privacy" class="tab-link">Privacy</a>
+    <a href="#terms" class="tab-link">Terms</a>
+  </nav>
+</div>
+
+<main>
+  <article class="doc" id="privacy">
+    <h1>Privacy Policy</h1>
+    <p class="meta">
+      <b>Last updated</b> Sep 20, 2026 &nbsp;·&nbsp;
+      <b>Provided by</b> Muhammad Osama Ehsaan, operating as Ramo Labs<br>
+      Signature 1 Business Square, Block C, Gullberg Greens, Islamabad, 44022, Pakistan &nbsp;·&nbsp;
+      <a href="mailto:privacy@photopilot.art">privacy@photopilot.art</a>
+    </p>
+
+    <div class="lede">
+      PhotoPilot edits your photographs using an AI model that runs on a server, not on your phone.
+      To do that, <b>the photograph you choose leaves your device.</b> Everything else — cropping,
+      rotating, brightness and colour adjustments, saving and sharing — happens entirely on your
+      device and needs no network.
+    </div>
+
+    <h2>What we collect, and why</h2>
+    <div class="tablewrap">
+      <table>
+        <tr><th>What</th><th>Why</th><th>Where it goes</th></tr>
+        <tr>
+          <td>The photograph you choose to edit, and the words you type describing the edit</td>
+          <td>To produce the edited image you asked for</td>
+          <td>Uploaded to PhotoPilot's servers, then sent to our AI model provider</td>
+        </tr>
+        <tr>
+          <td>The edited images produced from it</td>
+          <td>So your edit history survives closing the app</td>
+          <td>PhotoPilot's own cloud storage</td>
+        </tr>
+        <tr>
+          <td>A device identifier, created by your device's own attestation hardware</td>
+          <td>To confirm requests come from a genuine copy of the app, and to count your free edits</td>
+          <td>PhotoPilot's servers only</td>
+        </tr>
+        <tr>
+          <td>Approximate technical request data (time, outcome, duration, error category)</td>
+          <td>To operate and debug the service</td>
+          <td>PhotoPilot's servers only</td>
+        </tr>
+        <tr>
+          <td>A report category and the identifier of an AI-edited version you flag</td>
+          <td>To investigate offensive, deceptive, or unsafe generated results</td>
+          <td>PhotoPilot's servers only</td>
+        </tr>
+      </table>
+    </div>
+    <p><b>We do not collect</b> your name, email address, contacts, or location. PhotoPilot never
+      reads the GPS coordinates stored inside a photo. We do not use advertising identifiers to
+      track you across other apps or websites.</p>
+
+    <h2>The photographs, specifically</h2>
+    <ul>
+      <li><b>Your original is never modified.</b> Every edit creates a new version.</li>
+      <li>The photograph is transmitted to <b>Google's Gemini API</b> in order to be edited. We
+        configure every request to opt out of extended retention, so the interaction is not kept
+        for multi-turn context after it completes, and the provider does not use your photograph
+        to train its models.</li>
+      <li><b>Every AI-edited image carries an invisible watermark</b> (an industry standard called
+        SynthID), applied by the model provider. It is not visible, not removable, and survives
+        resizing, cropping and re-compression — including on exports with no visible PhotoPilot
+        mark. It exists so AI-generated imagery can be identified as such.</li>
+      <li>Images are served to your device over links that expire after a short time.</li>
+    </ul>
+
+    <h2>Retention</h2>
+    <p>The timings below are the <b>automatic</b> schedule — what happens if you do nothing.
+      <b>In this closed-testing build, the background job that enforces it is not yet running on
+      a schedule</b>, so until it is, do not rely on data disappearing on its own by these
+      timelines. Deleting something yourself (see "Your choices and rights" below) is unaffected
+      by this and takes effect immediately, on every plan.</p>
+    <div class="tablewrap">
+      <table>
+        <tr><th>Data</th><th>Target retention</th></tr>
+        <tr><td>Uploads that never completed</td><td>Up to 24 hours</td></tr>
+        <tr><td>Originals and edited versions — free tier</td><td>24 hours from creation</td></tr>
+        <tr><td>Originals and edited versions — Pro subscriber</td><td>While your subscription is active, plus 30 days after it lapses</td></tr>
+        <tr><td>Expired sign-in challenges</td><td>Up to 24 hours</td></tr>
+      </table>
+    </div>
+    <p>A version you discard by editing over it isn't a separate case — it follows the same
+      target as any other version tied to your device.</p>
+
+    <h2>Your choices and rights</h2>
+    <ul>
+      <li><b>Delete an individual project or a single version of it</b> from inside the app at any
+        time. This removes it immediately — it does not wait on the schedule above.</li>
+      <li><b>Delete your entire account</b> and every photograph, edit, and record associated with
+        your device, from Profile. This is immediate, has no grace period, and cannot be reversed
+        by contacting us. It does not cancel an active subscription — cancel that separately in
+        the App Store or Google Play.</li>
+      <li>Depending on where you live, you may have rights to access, correct, export or delete
+        your data beyond what the in-app deletion already provides. Contact us to exercise these.</li>
+    </ul>
+
+    <h2>Children</h2>
+    <p>PhotoPilot is intended for a general audience and is not directed at children. We do not
+      knowingly collect data from children under 13 (or the relevant age in your jurisdiction).
+      If you believe a child has provided us data, contact us and we will delete it.</p>
+
+    <h2>Advertising and purchases</h2>
+    <p>PhotoPilot contains no analytics or crash-reporting SDK. It uses the <b>Google Mobile Ads
+      SDK</b> to show optional rewarded advertisements to free users — we never send your
+      photographs or prompts to the ad network, though the SDK may collect device or advertising
+      identifiers to serve, measure and protect ads. Purchases (credit packs and Pro subscriptions)
+      are processed through Apple, Google, and our subscription-management provider RevenueCat,
+      which sees your purchase transaction but never your photographs or prompts.</p>
+
+    <h2>Reporting AI-generated results</h2>
+    <p>You can flag an AI-edited result from its <b>More options</b> menu without leaving the app.
+      Choose whether it is offensive, deceptive, or another concern. We record that category and
+      the result's identifier to investigate and improve our safeguards — reporting never creates
+      another copy of your photograph or prompt.</p>
+
+    <h2>Security</h2>
+    <p>Data is encrypted in transit. Photographs are stored privately and are never publicly
+      readable. Requests are authenticated using your device's attestation hardware. Our
+      infrastructure providers are based in North America and Europe; if that changes in a way
+      that affects your rights, we will update this policy.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>We will update the date above whenever this policy changes, and show an in-app notice for
+      any material change.</p>
+
+    <h2>Contact</h2>
+    <p><a href="mailto:privacy@photopilot.art">privacy@photopilot.art</a></p>
+  </article>
+
+  <article class="doc" id="terms">
+    <h1>Terms of Service</h1>
+    <p class="meta">
+      <b>Last updated</b> Sep 20, 2026 &nbsp;·&nbsp;
+      <b>Provided by</b> Muhammad Osama Ehsaan, operating as Ramo Labs<br>
+      Signature 1 Business Square, Block C, Gullberg Greens, Islamabad, 44022, Pakistan
+    </p>
+
+    <h2>What PhotoPilot does</h2>
+    <p>PhotoPilot edits photographs you choose. You describe the change in your own words and an
+      AI model produces a new version. Local adjustments — crop, rotate, brightness, colour — run
+      on your device. <b>AI edits are processed on our servers and by a third-party AI model
+      provider</b>, which means the photograph leaves your device. See the Privacy Policy above.</p>
+
+    <h2>Your photographs, your responsibility</h2>
+    <p>You keep all rights in the photographs you import. By using PhotoPilot you confirm that:</p>
+    <ul>
+      <li>you own the photograph or have permission to edit it;</li>
+      <li>you have the necessary consent from any identifiable person in it; and</li>
+      <li>you will not use PhotoPilot to create content that is unlawful, that depicts a real
+        person in a false or defamatory way, that sexualises anyone, or that is intended to
+        deceive or harass.</li>
+    </ul>
+    <p>You are responsible for what you make and what you do with it.</p>
+
+    <h2>AI-generated content</h2>
+    <ul>
+      <li>Results are produced by a machine learning model. They are <b>not photographs of real
+        events</b> and may contain inaccuracies or artefacts.</li>
+      <li><b>Every AI-edited image carries an invisible, permanent watermark</b> (SynthID) applied
+        by the model provider, identifying it as AI-generated — present on every AI-edited image,
+        including exports with no visible PhotoPilot mark. It cannot be removed.</li>
+      <li>Do not present an AI-edited image as an unaltered photograph where that would mislead —
+        including in journalism, evidence, identity documents, or advertising claims.</li>
+    </ul>
+
+    <h2>Content moderation</h2>
+    <p>The AI provider applies its own safety filtering and may refuse a request; when that
+      happens, no charge is made. Repeated refusals temporarily pause generation on your device.
+      We may suspend access for abuse. You can report an AI-edited result from its <b>More
+      options</b> menu without leaving the app.</p>
+
+    <h2>Credits, subscriptions and payment</h2>
+    <p>Generating an AI edit costs <b>credits</b>. New accounts start with a small free allowance.
+      You can buy additional credits in one-time packs, or subscribe to <b>Pro</b> for a recurring
+      credit allowance on a monthly, quarterly, or yearly period — Pro credits refresh each period
+      and do not carry over, and unused one-time pack credits do not expire. Exact prices and
+      quantities are shown in the app before you buy, in your local currency.</p>
+    <p>Payment is taken and processed by Apple or Google under their own payment terms — we never
+      see or store your card details. A subscription <b>renews automatically</b> at the end of
+      each period unless you cancel it first, in your App Store or Google Play account settings;
+      PhotoPilot's Profile screen links you directly there. Refunds follow Apple's or Google's own
+      refund policy, not ours.</p>
+
+    <h2>Availability</h2>
+    <p>PhotoPilot depends on services we do not control. We do not guarantee uninterrupted
+      availability, and features may change or be withdrawn.</p>
+
+    <h2>Your content and our service</h2>
+    <p>We process your photographs only to provide the service — to produce the edit you asked
+      for, store your versions, and let you export them. We do not claim ownership of your
+      photographs and we do not use them to train models.</p>
+
+    <div class="callout">
+      <h2 style="margin-top:0">Disclaimers and liability</h2>
+      <p>PhotoPilot is provided "as is" and "as available," without warranties of any kind,
+        express or implied, to the fullest extent the law allows. We do not warrant that the
+        service will be uninterrupted, error-free, or that AI-generated results will meet your
+        expectations. To the fullest extent permitted by applicable law, our total liability for
+        any claim arising from your use of PhotoPilot is limited to the amount you paid us in the
+        12 months before the claim arose. Nothing here excludes liability that cannot lawfully be
+        excluded in your jurisdiction.</p>
+    </div>
+
+    <h2>Termination</h2>
+    <p>You may stop using PhotoPilot at any time. You can delete a single project from within the
+      app, or delete your entire account and all associated data permanently from Profile. We may
+      suspend or terminate accounts that breach these terms.</p>
+
+    <h2>Governing law</h2>
+    <p>These terms are governed by the laws of Pakistan, without regard to conflict-of-law
+      principles. Disputes will be resolved in the courts of Pakistan, except where local
+      consumer-protection law gives you the right to bring a claim elsewhere.</p>
+
+    <h2>Third-party software</h2>
+    <p>PhotoPilot's editor incorporates open-source software components. A full list of
+      attributions is available on request at the contact address below.</p>
+
+    <h2>Contact</h2>
+    <p><a href="mailto:legal@photopilot.art">legal@photopilot.art</a></p>
+  </article>
+</main>
+
+<footer>
+  <span>© 2026 Ramo Labs</span>
+  <span><a href="#privacy">Privacy</a> &nbsp;·&nbsp; <a href="#terms">Terms</a></span>
+</footer>
+
+<script>
+(function(){
+  try {
+    var links = document.querySelectorAll('.tab-link');
+    function setActive() {
+      var hash = location.hash || '#privacy';
+      links.forEach(function(a){
+        a.classList.toggle('is-active', a.getAttribute('href') === hash);
+      });
+    }
+    links.forEach(function(a){
+      a.addEventListener('click', function(){ setTimeout(setActive, 0); });
+    });
+    window.addEventListener('hashchange', setActive);
+    setActive();
+  } catch (e) {}
+})();
+</script>
